@@ -1,0 +1,13 @@
+<mat-toolbar>
+  <div class="flex items-center justify-between w-full">
+    <a routerLink="/" class="logo">Produkteshop</a>
+    <nav class="nav-links">
+      <a mat-button [matMenuTriggerFor]="matMenu">Produkte</a>
+      <a mat-button>Kategorien</a>
+    </nav>
+    <mat-menu #matMenu>
+      <a mat-menu-item routerLink="/products/list">Produkteübersicht</a>
+      <a mat-menu-item routerLink="/products/create">Produkt erstellen</a>
+    </mat-menu>
+  </div>
+</mat-toolbar>

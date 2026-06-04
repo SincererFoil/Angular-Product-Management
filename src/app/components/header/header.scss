@@ -1,0 +1,30 @@
+mat-toolbar {
+  --mat-toolbar-container-background-color: var(--mat-sys-primary);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
+
+  height: 64px;
+  padding-inline: 1.5rem;
+  box-shadow: var(--mat-sys-level2);
+}
+
+.logo {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--mat-sys-on-primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-links a {
+  --mat-text-button-label-text-color: var(--mat-sys-on-primary);
+  --mat-text-button-state-layer-color: var(--mat-sys-on-primary);
+  --mat-text-button-hover-state-layer-opacity: 0.12;
+
+  font-weight: 500;
+}

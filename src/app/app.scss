@@ -1,0 +1,21 @@
+:host {
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas: "header"
+                        "main"
+                        "footer";
+  grid-template-rows: auto 1fr auto;
+}
+
+app-header {
+  grid-area: header;
+}
+
+main {
+  grid-area: main;
+  padding: 1.5rem;
+}
+
+app-footer {
+  grid-area: footer;
+}
