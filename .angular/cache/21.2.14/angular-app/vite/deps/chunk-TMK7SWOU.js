@@ -1,6 +1,6 @@
 import {
   PlatformLocation
-} from "./chunk-SQTH6WME.js";
+} from "./chunk-WFBK55L6.js";
 import {
   ApplicationRef,
   Attribute,
@@ -35,8 +35,6 @@ import {
   TemplateRef,
   Version,
   ViewContainerRef,
-  __spreadProps,
-  __spreadValues,
   booleanAttribute,
   createNgModule,
   findLocaleData,
@@ -63,7 +61,11 @@ import {
   ɵɵinject,
   ɵɵinjectAttribute,
   ɵɵstyleProp
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
+import {
+  __spreadProps,
+  __spreadValues
+} from "./chunk-QBS7SKWQ.js";
 
 // node_modules/@angular/common/fesm2022/_location-chunk.mjs
 function joinWithSlash(start, end) {
@@ -4500,4 +4502,4 @@ export {
   isPlatformBrowser,
   ViewportScroller
 };
-//# sourceMappingURL=chunk-DUWEVEHD.js.map
+//# sourceMappingURL=chunk-TMK7SWOU.js.map

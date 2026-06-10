@@ -1,18 +1,18 @@
 import {
   trustedHTMLFromString
-} from "./chunk-6MOO7L7W.js";
-import {
-  BidiModule
-} from "./chunk-CKUYR3EN.js";
+} from "./chunk-3VQBLM2X.js";
 import {
   DomSanitizer
-} from "./chunk-BIAUTVPI.js";
-import "./chunk-QGKGBA6D.js";
+} from "./chunk-W5X4ZWFA.js";
+import "./chunk-5VYR4AOR.js";
 import {
   HttpClient
-} from "./chunk-JASRHV7J.js";
-import "./chunk-DUWEVEHD.js";
-import "./chunk-SQTH6WME.js";
+} from "./chunk-6DCOECKW.js";
+import {
+  BidiModule
+} from "./chunk-KRSM6FX3.js";
+import "./chunk-TMK7SWOU.js";
+import "./chunk-WFBK55L6.js";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -51,7 +51,8 @@ import {
   ɵɵinject,
   ɵɵprojection,
   ɵɵprojectionDef
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
+import "./chunk-QBS7SKWQ.js";
 
 // node_modules/@angular/material/fesm2022/_icon-registry-chunk.mjs
 function getMatIconNameNotFoundError(iconName) {

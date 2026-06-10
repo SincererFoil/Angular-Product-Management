@@ -1,9 +1,9 @@
 import {
   BrowserModule,
   DomRendererFactory2
-} from "./chunk-QGKGBA6D.js";
-import "./chunk-DUWEVEHD.js";
-import "./chunk-SQTH6WME.js";
+} from "./chunk-5VYR4AOR.js";
+import "./chunk-TMK7SWOU.js";
+import "./chunk-WFBK55L6.js";
 import {
   ANIMATION_MODULE_TYPE,
   DOCUMENT,
@@ -13,8 +13,6 @@ import {
   NgZone,
   RendererFactory2,
   RuntimeError,
-  __objRest,
-  __spreadValues,
   inject,
   performanceMarkFeature,
   setClassMetadata,
@@ -22,7 +20,11 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
+import {
+  __objRest,
+  __spreadValues
+} from "./chunk-QBS7SKWQ.js";
 
 // node_modules/@angular/animations/fesm2022/_private_export-chunk.mjs
 var AnimationMetadataType;

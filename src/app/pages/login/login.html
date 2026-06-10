@@ -1,1 +1,19 @@
-<p>login works!</p>
+<form [formGroup]="loginForum" (ngSubmit)="submit()">
+  <h3>Login</h3>
+
+  <input placeholder="Email*" formControlName="email">
+
+  <input placeholder="Password*" type="password" formControlName="password">
+  @if (NotFound) {
+    <div class="failed">
+      <p>Benutzername und Passwort stimmen nicht überein!</p>
+    </div>
+  }
+  <button type="submit">Login</button>
+  <p>
+    Hast du noch kein ein Account?
+    <a routerLink="/auth/register" class="registerLink">Registrieren</a>
+  </p>
+
+
+</form>

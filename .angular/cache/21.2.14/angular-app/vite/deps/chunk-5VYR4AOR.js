@@ -1,14 +1,14 @@
 import {
   CommonModule,
   PLATFORM_BROWSER_ID
-} from "./chunk-DUWEVEHD.js";
+} from "./chunk-TMK7SWOU.js";
 import {
   DomAdapter,
   XhrFactory,
   getDOM,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-SQTH6WME.js";
+} from "./chunk-WFBK55L6.js";
 import {
   APP_ID,
   ApplicationModule,
@@ -32,7 +32,6 @@ import {
   Testability,
   TracingService,
   ViewEncapsulation,
-  __spreadValues,
   _global,
   allLeavingAnimations,
   createPlatformFactory,
@@ -45,7 +44,10 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
+import {
+  __spreadValues
+} from "./chunk-QBS7SKWQ.js";
 
 // node_modules/@angular/platform-browser/fesm2022/_dom_renderer-chunk.mjs
 var EventManagerPlugin = class {
@@ -1114,4 +1116,4 @@ export {
   platformBrowser,
   BrowserModule
 };
-//# sourceMappingURL=chunk-QGKGBA6D.js.map
+//# sourceMappingURL=chunk-5VYR4AOR.js.map

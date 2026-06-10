@@ -1,13 +1,13 @@
 import {
   EVENT_MANAGER_PLUGINS,
   EventManagerPlugin
-} from "./chunk-QGKGBA6D.js";
+} from "./chunk-5VYR4AOR.js";
 import {
   withHttpTransferCache
-} from "./chunk-JASRHV7J.js";
+} from "./chunk-6DCOECKW.js";
 import {
   getDOM
-} from "./chunk-SQTH6WME.js";
+} from "./chunk-WFBK55L6.js";
 import {
   ApplicationRef,
   Console,
@@ -48,7 +48,7 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
 
 // node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs
 var Meta = class _Meta {
@@ -658,4 +658,4 @@ export {
   provideClientHydration,
   VERSION
 };
-//# sourceMappingURL=chunk-BIAUTVPI.js.map
+//# sourceMappingURL=chunk-W5X4ZWFA.js.map

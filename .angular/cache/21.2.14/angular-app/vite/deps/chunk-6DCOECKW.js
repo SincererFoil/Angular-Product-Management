@@ -2,7 +2,7 @@ import {
   PlatformLocation,
   XhrFactory,
   parseCookieValue
-} from "./chunk-SQTH6WME.js";
+} from "./chunk-WFBK55L6.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   ApplicationRef,
@@ -22,9 +22,6 @@ import {
   RuntimeError,
   TracingService,
   TransferState,
-  __objRest,
-  __spreadProps,
-  __spreadValues,
   assertInInjectionContext,
   computed,
   concatMap,
@@ -48,7 +45,12 @@ import {
   ɵɵdefineInjector,
   ɵɵdefineNgModule,
   ɵɵinject
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
+import {
+  __objRest,
+  __spreadProps,
+  __spreadValues
+} from "./chunk-QBS7SKWQ.js";
 
 // node_modules/@angular/common/fesm2022/_module-chunk.mjs
 var HttpHeaders = class _HttpHeaders {
@@ -2492,4 +2494,4 @@ export {
   withHttpTransferCache,
   httpResource
 };
-//# sourceMappingURL=chunk-JASRHV7J.js.map
+//# sourceMappingURL=chunk-6DCOECKW.js.map

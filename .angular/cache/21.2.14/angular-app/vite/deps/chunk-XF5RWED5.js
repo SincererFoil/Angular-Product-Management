@@ -1,6 +1,6 @@
 import {
   isPlatformBrowser
-} from "./chunk-DUWEVEHD.js";
+} from "./chunk-TMK7SWOU.js";
 import {
   Injectable,
   NgModule,
@@ -10,7 +10,7 @@ import {
   ɵɵdefineInjectable,
   ɵɵdefineInjector,
   ɵɵdefineNgModule
-} from "./chunk-CZZNGUB2.js";
+} from "./chunk-B7VSPH76.js";
 
 // node_modules/@angular/cdk/fesm2022/_shadow-dom-chunk.mjs
 var shadowDomIsSupported;
@@ -192,4 +192,4 @@ export {
   getRtlScrollAxisType,
   _isTestEnvironment
 };
-//# sourceMappingURL=chunk-MP7YELBR.js.map
+//# sourceMappingURL=chunk-XF5RWED5.js.map
