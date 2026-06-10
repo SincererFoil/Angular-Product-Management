@@ -3,6 +3,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoginRequestDto, RegisterDto, UserControllerService } from '../../openapi-client';
 import { Router, RouterLink } from '@angular/router';
 import { isNotFound } from '@angular/core/primitives/di';
+import { AuthService } from '../../services/authentication/AuthService';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class Login {
     private fb: FormBuilder,
     private userControllerService: UserControllerService,
     private router: Router,
+    private authService: AuthService,
   ) {
     this.loginForum = this.fb.group({
       email: ['', [Validators.required]],
@@ -43,6 +45,7 @@ export class Login {
 
         if (token != null) {
           localStorage.setItem('AUTH_TOKEN', token);
+          this.authService.loggedIn.set(true);
           this.router.navigate(['/products']);
         }
       },

@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
 import { MatToolbar } from '@angular/material/toolbar';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { Injectable, signal } from '@angular/core';
+import { AuthService} from '../../services/authentication/AuthService';
+
 
 @Component({
   selector: 'app-header',
@@ -10,4 +13,12 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
-export class Header {}
+@Injectable({
+  providedIn: 'root',
+})
+export class Header {
+  constructor(protected authService: AuthService) {
+    this.authService = authService;
+  }
+
+}

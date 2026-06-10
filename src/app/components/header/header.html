@@ -4,6 +4,12 @@
     <nav class="nav-links">
       <a mat-button [matMenuTriggerFor]="matMenu">Produkte</a>
       <a mat-button>Kategorien</a>
+      @if (authService.loggedIn()) {
+        <a mat-button (click)="authService.logout()">Logout</a>
+      } @else {
+        <a mat-button routerLink="/auth/login">Login</a>
+
+      }
     </nav>
     <mat-menu #matMenu>
       <a mat-menu-item routerLink="/products">Produkteübersicht</a>
