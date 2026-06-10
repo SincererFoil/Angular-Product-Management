@@ -1,0 +1,13 @@
+<form [formGroup]="registerForm" (ngSubmit)="submit()">
+  <input placeholder="Firstname" formControlName="firstname">
+  <input placeholder="Lastname" formControlName="lastname">
+  <input placeholder="Street" formControlName="street">
+  <input placeholder="City" formControlName="city">
+  <input placeholder="Country" formControlName="country">
+  <input placeholder="Phone" formControlName="phone">
+  <input placeholder="MobilePhone" formControlName="mobilePhone">
+  <input placeholder="Email" formControlName="email">
+  <input placeholder="Password" type="password" formControlName="password">
+  <button type="submit" >Register</button>
+</form>
+
