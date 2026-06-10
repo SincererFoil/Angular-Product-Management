@@ -1,10 +1,11 @@
 <div class="products">
   @for (product of products(); track product.id) {
-    <div class="product" class ="ProductElement">
+    <div class="product" class ="ProductElement" (click)="this.router.navigate(['/products/', product.id])">
+      <img [src]="product.image">
       <p>{{ product.name }}</p>
+      <p>{{ product.price }} CHF</p>
       <p> {{ product.stock }} </p>
       <p>{{ product.sku }}</p>
-      <p>{{ product.price }} CHF</p>
     </div>
   }
 </div>
