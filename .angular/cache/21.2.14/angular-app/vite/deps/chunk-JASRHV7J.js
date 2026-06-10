@@ -2,7 +2,7 @@ import {
   PlatformLocation,
   XhrFactory,
   parseCookieValue
-} from "./chunk-5DL2PZPZ.js";
+} from "./chunk-SQTH6WME.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   ApplicationRef,
@@ -2492,4 +2492,4 @@ export {
   withHttpTransferCache,
   httpResource
 };
-//# sourceMappingURL=chunk-JA7JN5B3.js.map
+//# sourceMappingURL=chunk-JASRHV7J.js.map

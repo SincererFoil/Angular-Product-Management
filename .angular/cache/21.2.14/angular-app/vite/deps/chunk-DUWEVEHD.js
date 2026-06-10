@@ -1,6 +1,6 @@
 import {
   PlatformLocation
-} from "./chunk-5DL2PZPZ.js";
+} from "./chunk-SQTH6WME.js";
 import {
   ApplicationRef,
   Attribute,
@@ -4492,7 +4492,6 @@ export {
   PathLocationStrategy,
   Location,
   HashLocationStrategy,
-  NgTemplateOutlet,
   CommonModule,
   PRECOMMIT_HANDLER_SUPPORTED,
   PlatformNavigation,
@@ -4501,4 +4500,4 @@ export {
   isPlatformBrowser,
   ViewportScroller
 };
-//# sourceMappingURL=chunk-KD3SFTUZ.js.map
+//# sourceMappingURL=chunk-DUWEVEHD.js.map

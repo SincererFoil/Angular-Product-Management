@@ -1,13 +1,81 @@
 <form [formGroup]="registerForm" (ngSubmit)="submit()">
-  <input placeholder="Firstname" formControlName="firstname">
-  <input placeholder="Lastname" formControlName="lastname">
-  <input placeholder="Street" formControlName="street">
-  <input placeholder="City" formControlName="city">
-  <input placeholder="Country" formControlName="country">
-  <input placeholder="Phone" formControlName="phone">
-  <input placeholder="MobilePhone" formControlName="mobilePhone">
-  <input placeholder="Email" formControlName="email">
-  <input placeholder="Password" type="password" formControlName="password">
-  <button type="submit" >Register</button>
-</form>
+  <h3>Registrieren</h3>
+  <input placeholder="First name*" formControlName="firstName">
 
+  @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
+    <div class="failed">
+      <p>Der Name muss mindestens 2 Zeichen lang sein</p>
+    </div>
+  }
+
+  <input placeholder="Last name*" formControlName="lastName">
+  @if (registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched) {
+    <div class="failed">
+      <p>Der Name muss mindestens 2 Zeichen lang sein</p>
+    </div>
+  }
+  <input placeholder="Street*" formControlName="street">
+  @if (registerForm.get('street')?.invalid && registerForm.get('street')?.touched) {
+    <div class="failed">
+      <p>Die Strasse muss mindestens 2 Zeichen lang sein</p>
+    </div>
+  }
+  <input placeholder="Zip*" formControlName="zip" >
+  @if (registerForm.get('zip')?.invalid && registerForm.get('zip')?.touched) {
+    <div class="failed">
+      <p>Die Postleitzahl muss mindestens 4 Zeichen besitzen</p>
+    </div>
+  }
+  <input placeholder="City*" formControlName="city">
+  @if (registerForm.get('city')?.invalid && registerForm.get('city')?.touched) {
+    <div class="failed">
+      <p>Der Stadt name muss mindestens 2 Zeichen besitzen</p>
+    </div>
+  }
+  <input placeholder="Country*" formControlName="country">
+  @if (registerForm.get('country')?.invalid && registerForm.get('country')?.touched) {
+    <div class="failed">
+      <p>Der Länder-Kürzel muss exakt 2 Zeichen haben! Beispiel (CH)</p>
+    </div>
+  }
+  <input placeholder="Phone" formControlName="phone">
+  @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+    <div class="failed">
+      <p>Die Telefonnummer darf maximal 15 zeichen haben</p>
+    </div>
+  }
+  <input placeholder="Mobile phone" formControlName="mobilePhone">
+  @if (registerForm.get('mobilePhone')?.invalid && registerForm.get('mobilePhone')?.touched) {
+    <div class="failed">
+      <p>Die Mobilenummer darf maximal 15 zeichen haben</p>
+    </div>
+  }
+  <input placeholder="Email*" formControlName="email">
+  @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+    <div class="failed">
+      <p>Die email muss ein mindestens ein at besitzen</p>
+    </div>
+  }
+  <input placeholder="Password*" type="password" formControlName="password">
+  @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+    <div class="failed">
+      <p>Dein Password muss 8 zeichen lang sein</p>
+      <p>Verwende 1x Grossbuchstabe, 1x Sonderzeichen und 1x eine Zahl</p>
+    </div>
+  }
+  <input placeholder="Password Bestätigen*" type="password" formControlName="passwordconfirm">
+
+  @if (!passwordCheck) {
+  <div class="failed">
+    <p>Passwörter stimmen nicht überein!</p>
+  </div>
+  }
+
+  <button type="submit">Register</button>
+  <p>
+    Hast du bereits ein Account?
+    <a routerLink="/auth/login" class="loginLink">Login</a>
+  </p>
+
+
+</form>
