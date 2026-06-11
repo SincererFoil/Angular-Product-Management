@@ -1,1 +1,21 @@
-<p>users works!</p>
+<table mat-table [dataSource]="allUsers()">
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef> Name</th>
+    <td mat-cell *matCellDef="let element"> {{element.firstName}} {{element.lastName}} </td>
+  </ng-container>
+  <ng-container matColumnDef="action">
+    <th mat-header-cell *matHeaderCellDef> Aktionen</th>
+    <td mat-cell *matCellDef="let element">
+      <div class="flex flex-row gap-1">
+        <a mat-icon-button color="primary" (click)="openDetail(element)" >
+          <mat-icon>info</mat-icon>
+        </a>
+        <button mat-icon-button color="warn" (click)="promoteUser(element)">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="columnNames"></tr>
+  <tr mat-row *matRowDef="let row; columns: columnNames;"></tr>
+</table>

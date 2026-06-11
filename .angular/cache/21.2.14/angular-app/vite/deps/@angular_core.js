@@ -501,10 +501,11 @@ import {
   ɵɵvalidateAttribute,
   ɵɵviewQuery,
   ɵɵviewQuerySignal
-} from "./chunk-GE3H6WAK.js";
+} from "./chunk-52M4I3WE.js";
 import {
   setCurrentInjector
-} from "./chunk-QBS7SKWQ.js";
+} from "./chunk-BOHOJQW5.js";
+import "./chunk-GOMI4DH3.js";
 export {
   ANIMATION_MODULE_TYPE,
   APP_BOOTSTRAP_LISTENER,

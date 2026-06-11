@@ -7,7 +7,8 @@ import {
   isNotFound,
   registerInjectable,
   setCurrentInjector
-} from "./chunk-QBS7SKWQ.js";
+} from "./chunk-BOHOJQW5.js";
+import "./chunk-GOMI4DH3.js";
 export {
   NOT_FOUND,
   NotFoundError,
