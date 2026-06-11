@@ -13,6 +13,11 @@
         <button mat-icon-button color="warn" (click)="promoteUser(element)">
           <mat-icon>add</mat-icon>
         </button>
+        @if (element.isAdmin) {
+          <button mat-icon-button disabled color="warn" (click)="promoteUser(element)">
+            <mat-icon >shield_person</mat-icon>
+          </button>
+        }
       </div>
     </td>
   </ng-container>

@@ -1,6 +1,6 @@
 import {
   PlatformLocation
-} from "./chunk-M2RDML6C.js";
+} from "./chunk-GCBFCQHG.js";
 import {
   ApplicationRef,
   Attribute,
@@ -31,7 +31,6 @@ import {
   Renderer2,
   RendererStyleFlags2,
   RuntimeError,
-  Subject,
   TemplateRef,
   Version,
   ViewContainerRef,
@@ -61,7 +60,10 @@ import {
   ɵɵinject,
   ɵɵinjectAttribute,
   ɵɵstyleProp
-} from "./chunk-52M4I3WE.js";
+} from "./chunk-EYZFR4NM.js";
+import {
+  Subject
+} from "./chunk-UKPHL2C6.js";
 import {
   __spreadProps,
   __spreadValues
@@ -4502,4 +4504,4 @@ export {
   isPlatformBrowser,
   ViewportScroller
 };
-//# sourceMappingURL=chunk-Z5VH3BUM.js.map
+//# sourceMappingURL=chunk-53NBIAXN.js.map

@@ -1,13 +1,13 @@
 import {
   isPlatformBrowser
-} from "./chunk-Z5VH3BUM.js";
+} from "./chunk-53NBIAXN.js";
 import {
   Injectable,
   PLATFORM_ID,
   inject,
   setClassMetadata,
   ɵɵdefineInjectable
-} from "./chunk-52M4I3WE.js";
+} from "./chunk-EYZFR4NM.js";
 
 // node_modules/@angular/cdk/fesm2022/_platform-chunk.mjs
 var hasV8BreakIterator;
@@ -110,4 +110,4 @@ export {
   supportsScrollBehavior,
   getRtlScrollAxisType
 };
-//# sourceMappingURL=chunk-FZXXA6JS.js.map
+//# sourceMappingURL=chunk-N5TEVDQK.js.map

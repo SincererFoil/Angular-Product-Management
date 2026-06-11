@@ -25,7 +25,6 @@ export class Login {
     private router: Router,
     private authService: AuthService,
     private roleService: RoleService,
-    private toaster: ToastrService,
   ) {
     this.loginForum = this.fb.group({
       email: ['', [Validators.required]],
@@ -53,15 +52,15 @@ export class Login {
           localStorage.setItem('AUTH_TOKEN', token);
           this.authService.loggedIn.set(true);
           this.roleService.checkRole();
-          this.toaster.success('Du hast dich Eingeloggt', 'Erfolg');
+          this.toastr.success('Du hast dich Eingeloggt', 'Erfolg');
           this.router.navigate(['/products']);
         }
       },
       error: (error) => {
-        this.NotFound = true;
+        return;
       },
     });
   }
 
-  protected readonly isNotFound = isNotFound;
+
 }
