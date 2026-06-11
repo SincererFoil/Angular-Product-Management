@@ -1,9 +1,7 @@
 import {
   Title
-} from "./chunk-2CQQ4G36.js";
-import "./chunk-RIATN3IS.js";
-import "./chunk-WGSEYSBC.js";
-import "./chunk-HB7NV7WY.js";
+} from "./chunk-GSN4QVJX.js";
+import "./chunk-W7JBIZUC.js";
 import {
   HashLocationStrategy,
   Location,
@@ -13,11 +11,11 @@ import {
   PathLocationStrategy,
   PlatformNavigation,
   ViewportScroller
-} from "./chunk-HOKZ5HDU.js";
+} from "./chunk-C2IDJJ7F.js";
 import {
   LOCATION_INITIALIZED,
   PlatformLocation
-} from "./chunk-FQQL2FZH.js";
+} from "./chunk-EXCCHTNN.js";
 import {
   APP_BOOTSTRAP_LISTENER,
   ApplicationRef,
@@ -123,13 +121,13 @@ import {
   ɵɵloadQuery,
   ɵɵqueryRefresh,
   ɵɵsanitizeUrlOrResourceUrl
-} from "./chunk-CXITWNH3.js";
+} from "./chunk-GE3H6WAK.js";
 import {
   __spreadProps,
   __spreadValues
-} from "./chunk-NSFJS4O3.js";
+} from "./chunk-QBS7SKWQ.js";
 
-// ../../../node_modules/@angular/router/fesm2022/_router-chunk.mjs
+// node_modules/@angular/router/fesm2022/_router-chunk.mjs
 var PRIMARY_OUTLET = "primary";
 var RouteTitleKey = /* @__PURE__ */ Symbol("RouteTitle");
 var ParamsAsMap = class {
@@ -4516,7 +4514,7 @@ function validateCommands(commands) {
   }
 }
 
-// ../../../node_modules/@angular/router/fesm2022/_router_module-chunk.mjs
+// node_modules/@angular/router/fesm2022/_router_module-chunk.mjs
 var ReactiveRouterState = class _ReactiveRouterState {
   router = inject(Router);
   stateManager = inject(StateManager);
@@ -5978,7 +5976,7 @@ function provideRouterInitializer() {
   }];
 }
 
-// ../../../node_modules/@angular/router/fesm2022/router.mjs
+// node_modules/@angular/router/fesm2022/router.mjs
 function mapToCanMatch(providers) {
   return providers.map((provider) => (...params) => inject(provider).canMatch(...params));
 }

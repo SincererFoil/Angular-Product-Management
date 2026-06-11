@@ -30,7 +30,7 @@ var __objRest = (source, exclude) => {
   return target;
 };
 
-// ../../../node_modules/@angular/core/fesm2022/_not_found-chunk.mjs
+// node_modules/@angular/core/fesm2022/_not_found-chunk.mjs
 var _currentInjector = void 0;
 function getCurrentInjector() {
   return _currentInjector;
@@ -61,7 +61,7 @@ function isNotFound(e) {
   return e === NOT_FOUND || e?.name === "ɵNotFound";
 }
 
-// ../../../node_modules/@angular/core/fesm2022/primitives-di.mjs
+// node_modules/@angular/core/fesm2022/primitives-di.mjs
 function defineInjectable(opts) {
   return {
     token: opts.token,
@@ -88,4 +88,4 @@ export {
   defineInjectable,
   registerInjectable
 };
-//# sourceMappingURL=chunk-NSFJS4O3.js.map
+//# sourceMappingURL=chunk-QBS7SKWQ.js.map

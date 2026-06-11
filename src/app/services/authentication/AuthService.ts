@@ -23,7 +23,7 @@ export class AuthService {
     localStorage.removeItem('AUTH_TOKEN');
     this.loggedIn.set(false);
     this.router.navigate(['/products']);
-    this.roleService.checkRole();
     this.toastr.info("Du hast dich Abgemeldet", "Info")
+    this.roleService.isAdmin.set(false)
   }
 }
