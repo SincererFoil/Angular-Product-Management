@@ -15,13 +15,13 @@ mat-toolbar {
   text-decoration: none;
 }
 
-.nav-links {
+.nav-rechts {
+  margin-left: auto;
   display: flex;
-  align-items: center;
   gap: 0.5rem;
 }
 
-.nav-links a {
+.nav-rechts a {
   --mat-text-button-label-text-color: var(--mat-sys-on-primary);
   --mat-text-button-state-layer-color: var(--mat-sys-on-primary);
   --mat-text-button-hover-state-layer-opacity: 0.12;

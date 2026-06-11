@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LoginRequestDto, RegisterDto, UserControllerService } from '../../openapi-client';
 import { Router, RouterLink } from '@angular/router';
 import { isNotFound } from '@angular/core/primitives/di';
 import { AuthService } from '../../services/authentication/AuthService';
+import { RoleService } from '../../services/authentication/RoleService';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +15,7 @@ import { AuthService } from '../../services/authentication/AuthService';
 })
 export class Login {
   loginForum;
+  toastr = inject(ToastrService);
 
   NotFound = false;
 
@@ -21,11 +24,14 @@ export class Login {
     private userControllerService: UserControllerService,
     private router: Router,
     private authService: AuthService,
+    private roleService: RoleService,
+    private toaster: ToastrService,
   ) {
     this.loginForum = this.fb.group({
       email: ['', [Validators.required]],
       password: ['', [Validators.required]],
     });
+    this.roleService = roleService;
   }
 
   submit() {
@@ -46,6 +52,8 @@ export class Login {
         if (token != null) {
           localStorage.setItem('AUTH_TOKEN', token);
           this.authService.loggedIn.set(true);
+          this.roleService.checkRole();
+          this.toaster.success('Du hast dich Eingeloggt', 'Erfolg');
           this.router.navigate(['/products']);
         }
       },

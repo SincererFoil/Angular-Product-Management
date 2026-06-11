@@ -3,7 +3,8 @@
     <img [src]="product.image">
     <h2>{{ product.name }}</h2>
     <p>Preis: {{ product.price }} CHF</p>
-    <p>Lager: {{ product.stock }}</p>
+    <p [style.color]=statusColor() > {{staus()}} </p>
+    <p>Lagerbestand: {{ product.stock }}</p>
     <p>Kategorie: {{product.category?.name }}</p>
     <p>SKU: {{ product.sku }}</p>
     <p>Produktbeschreibung: {{ product.description }}</p>

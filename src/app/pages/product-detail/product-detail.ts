@@ -1,6 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ProductControllerService, ProductDetailDto } from '../../openapi-client';
+import {
+  CategoryControllerService,
+  CategoryDetailDto,
+  ProductControllerService,
+  ProductDetailDto,
+} from '../../openapi-client';
 
 @Component({
   selector: 'app-product-detail',
@@ -14,6 +19,8 @@ export class ProductDetail {
   id = Number(this.route.snapshot.paramMap.get('id'));
 
   productDetail = signal<ProductDetailDto | null>(null);
+  staus = signal('Nicht Verfügbar');
+  statusColor = signal('red')
 
   constructor(
     private productService: ProductControllerService,
@@ -25,6 +32,10 @@ export class ProductDetail {
   getProducts() {
     this.productService.getProductById(this.id).subscribe((data) => {
       this.productDetail.set(data);
+      if (this.productDetail()?.active == true) {
+        this.statusColor.set('green');
+        this.staus.set('Verfügbar');
+      }
     });
   }
 }

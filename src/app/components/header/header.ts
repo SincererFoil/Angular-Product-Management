@@ -5,6 +5,7 @@ import { MatButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { Injectable, signal } from '@angular/core';
 import { AuthService} from '../../services/authentication/AuthService';
+import { RoleService } from '../../services/authentication/RoleService';
 
 
 @Component({
@@ -17,8 +18,9 @@ import { AuthService} from '../../services/authentication/AuthService';
   providedIn: 'root',
 })
 export class Header {
-  constructor(protected authService: AuthService) {
+  constructor(protected authService: AuthService, protected roleService: RoleService) {
     this.authService = authService;
+    this.roleService = roleService;
   }
 
 }

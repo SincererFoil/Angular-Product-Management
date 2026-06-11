@@ -1,19 +1,21 @@
 <mat-toolbar>
-  <div class="flex items-center justify-between w-full">
+  <div class="flex items-center w-full">
     <a routerLink="/" class="logo">Produkteshop</a>
-    <nav class="nav-links">
-      <a mat-button [matMenuTriggerFor]="matMenu">Produkte</a>
-      <a mat-button>Kategorien</a>
+    <nav class="nav-rechts">
+      <a mat-button routerLink="/products">Produkte</a>
+      <a mat-button routerLink="/categories">Kategorien</a>
       @if (authService.loggedIn()) {
         <a mat-button (click)="authService.logout()">Logout</a>
       } @else {
         <a mat-button routerLink="/auth/login">Login</a>
-
+      }
+      @if (roleService.isAdmin()) {
+        <a mat-button [matMenuTriggerFor]="matMenu">Administration</a>
       }
     </nav>
     <mat-menu #matMenu>
-      <a mat-menu-item routerLink="/products">Produkteübersicht</a>
-      <a mat-menu-item routerLink="/products/create">Produkt erstellen</a>
+      <a mat-menu-item routerLink="/admin/dashboard">Dashboard</a>
+      <a mat-menu-item routerLink="/admin/users">Benutzerverwaltung</a>
     </mat-menu>
   </div>
 </mat-toolbar>

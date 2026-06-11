@@ -1,13 +1,20 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { RoleService } from './RoleService';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  constructor(private router: Router) {
-   this.router = router
+  toastr = inject(ToastrService);
 
+  constructor(
+    private router: Router,
+    private roleService: RoleService,
+  ) {
+    this.router = router;
+    this.roleService = roleService;
   }
 
   loggedIn = signal(localStorage.getItem('AUTH_TOKEN') !== null);
@@ -16,5 +23,7 @@ export class AuthService {
     localStorage.removeItem('AUTH_TOKEN');
     this.loggedIn.set(false);
     this.router.navigate(['/products']);
+    this.roleService.checkRole();
+    this.toastr.info("Du hast dich Abgemeldet", "Info")
   }
 }

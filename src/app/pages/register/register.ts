@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RegisterDto, UserControllerService } from '../../openapi-client';
 import { RouterLink, Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-register',
@@ -11,6 +12,7 @@ import { RouterLink, Router } from '@angular/router';
 })
 export class Register {
   registerForm;
+  toastr = inject(ToastrService);
 
   failedIsVisible = true;
   passwordCheck = true;
@@ -70,7 +72,8 @@ export class Register {
     this.userControllerService.registerWithoutAdminRights(dto).subscribe({
       next: () => {
         this.failedIsVisible = false;
-        this.router.navigate(['/auth/login'])
+        this.toastr.success("Du hast dich erfolgreich Registriert", "Erfolg")
+        this.router.navigate(['/auth/login']);
       },
       error: (error) => {
         console.error(error);

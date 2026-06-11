@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
@@ -32,6 +33,7 @@ export const routes: Routes = [
   {
     path: 'admin/dashboard',
     loadComponent: () => import('./pages/admin/dashboard/dashboard').then((v) => v.Dashboard),
+    canActivate: [authGuard]
   },
   {
     path: 'admin/users',

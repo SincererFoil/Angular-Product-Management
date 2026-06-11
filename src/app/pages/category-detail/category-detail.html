@@ -1,1 +1,15 @@
-<p>category-detail works!</p>
+@if (categoryDetail(); as category) {
+  <div class="category">
+    <h2>{{ category.name }}</h2>
+    <p [style.color]=statusColor()>{{ statusText() }}</p>
+    <p>{{ category.products.length }} Produkte in dieser Kategorie:</p>
+    @for (product of categoryDetail()?.products; track product.id) {
+      <div class="product" (click)="this.router.navigate(['/products/', product.id])">
+        <img [src]="product.image">
+        <p class="productname"> {{product.name}}</p>
+        <p class="price"> {{product.price}} CHF</p>
+
+      </div>
+    }
+  </div>
+}

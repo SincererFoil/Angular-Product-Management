@@ -1,1 +1,8 @@
-<p>categories works!</p>
+<div class="products">
+  <p class="title">Kategorien</p>
+  @for (category of categories(); track category.id) {
+    <div class ="categoryElement" (click)="this.router.navigate(['/categories/', category.id])">
+      <p>{{ category.name }}</p>
+    </div>
+  }
+</div>
