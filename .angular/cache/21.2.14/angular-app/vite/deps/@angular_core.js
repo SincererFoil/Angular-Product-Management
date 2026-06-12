@@ -290,6 +290,7 @@ import {
   setAlternateWeakRefImpl,
   setClassMetadata,
   setClassMetadataAsync,
+  setCurrentInjector,
   setDocument,
   setInjectorProfilerContext,
   setLocaleId,
@@ -501,13 +502,8 @@ import {
   ɵɵvalidateAttribute,
   ɵɵviewQuery,
   ɵɵviewQuerySignal
-} from "./chunk-EYZFR4NM.js";
-import "./chunk-BEVZTRP7.js";
-import "./chunk-V47FGYQK.js";
-import "./chunk-UKPHL2C6.js";
-import {
-  setCurrentInjector
-} from "./chunk-BOHOJQW5.js";
+} from "./chunk-UXGZUK7A.js";
+import "./chunk-YBNECNG7.js";
 import "./chunk-GOMI4DH3.js";
 export {
   ANIMATION_MODULE_TYPE,

@@ -4,6 +4,7 @@ import { throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import {
   ProductControllerService,
+  ProductCreateDto,
   ProductDetailDto,
   ProductShowDto,
   ProductUpdateDto,
@@ -18,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
   imports: [MatTableModule, MatIconModule, MatButtonModule],
   templateUrl: './products.html',
   styleUrl: './products.scss',
+
 })
 export class Products {
   toastr = inject(ToastrService);
@@ -103,7 +105,7 @@ export class Products {
           active: true,
         };
 
-        this.productService.createProduct(request).subscribe((data) => {
+        this.productService.createProduct(request).subscribe((data: ProductCreateDto) => {
           this.toastr.success(`Produkt ${data.name} erstellt`, 'Erfolg');
         });
       }
@@ -120,7 +122,7 @@ export class Products {
       Swal.fire({
         title: 'Produkt bearbeiten',
         icon: 'info',
-        html: `<input id="name" class="swal2-input" placeholder="Name" value="${detail.name}"><input id="description" class="swal2-input" placeholder="Beschreibung" value="${detail.description}"><input id="sku" class="swal2-input" placeholder="SKU" value="${detail.sku}"><input id="price" type="number" class="swal2-input" placeholder="Preis" value="${detail.price}"><input id="categoryId" type="number" class="swal2-input" placeholder="Kategorie-ID" value="${detail.category ?? ''}"><input id="stock" type="number" class="swal2-input" placeholder="Lagerbestand" value="${detail.stock}"><input id="image" type="text" class="swal2-input" placeholder="Bild-URL" value="${detail.image}">`,
+        html: `<input id="name" class="swal2-input" placeholder="Name" value="${detail.name}"><input id="description" class="swal2-input" placeholder="Beschreibung" value="${detail.description}"><input id="sku" class="swal2-input" placeholder="SKU" value="${detail.sku}"><input id="price" type="number" class="swal2-input" placeholder="Preis" value="${detail.price}"><input id="categoryId" type="number" class="swal2-input" placeholder="Kategorie-ID" value="${detail.category?.id?? ''}"><input id="stock" type="number" class="swal2-input" placeholder="Lagerbestand" value="${detail.stock}"><input id="image" type="text" class="swal2-input" placeholder="Bild-URL" value="${detail.image}">`,
         confirmButtonText: 'Speichern',
         confirmButtonColor: 'green',
         showConfirmButton: true,
@@ -141,7 +143,7 @@ export class Products {
           active: detail.active ?? true,
         };
 
-        this.productService.updateProductById(product.id!, productUpdateDto).subscribe((data) => {
+        this.productService.updateProductById(product.id!, productUpdateDto).subscribe((data: ProductUpdateDto) => {
           this.toastr.success(`Produkt: ${data.name} aktualisiert`, 'Erfolg');
           this.loadProducts();
         });

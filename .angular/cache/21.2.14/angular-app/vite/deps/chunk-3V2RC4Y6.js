@@ -3,7 +3,7 @@ import {
   setClassMetadata,
   ɵɵdefineInjector,
   ɵɵdefineNgModule
-} from "./chunk-EYZFR4NM.js";
+} from "./chunk-UXGZUK7A.js";
 
 // node_modules/@angular/cdk/fesm2022/_shadow-dom-chunk.mjs
 var shadowDomIsSupported;
@@ -86,4 +86,4 @@ export {
   normalizePassiveListenerOptions,
   _isTestEnvironment
 };
-//# sourceMappingURL=chunk-A5YMLDRB.js.map
+//# sourceMappingURL=chunk-3V2RC4Y6.js.map

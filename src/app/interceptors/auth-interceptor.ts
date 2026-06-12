@@ -15,8 +15,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   }
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-      toastr.error(error.error.message, 'Fehler');
+      let message;
+      if (error.error && error.error.message){
+        message = error.error.message;
+      } else {
+        message = "Ein Unbekannter Fehler ist aufgetreten";
+      }
+      toastr.error(message, "Fehler")
+
       return throwError(() => error);
+
     }),
   );
 };

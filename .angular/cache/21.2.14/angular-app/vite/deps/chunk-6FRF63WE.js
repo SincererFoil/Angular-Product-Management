@@ -1,6 +1,6 @@
 import {
   ElementRef
-} from "./chunk-EYZFR4NM.js";
+} from "./chunk-UXGZUK7A.js";
 
 // node_modules/@angular/cdk/fesm2022/_element-chunk.mjs
 function coerceNumberProperty(value, fallbackValue = 0) {
@@ -36,4 +36,4 @@ export {
   coerceArray,
   coerceCssPixelValue
 };
-//# sourceMappingURL=chunk-6P7NXEMB.js.map
+//# sourceMappingURL=chunk-6FRF63WE.js.map

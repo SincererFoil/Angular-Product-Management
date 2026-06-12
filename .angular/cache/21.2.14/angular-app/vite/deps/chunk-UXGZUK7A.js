@@ -4,12 +4,7 @@ import {
   Subject,
   Subscription,
   map
-} from "./chunk-UKPHL2C6.js";
-import {
-  getCurrentInjector,
-  isNotFound,
-  setCurrentInjector
-} from "./chunk-BOHOJQW5.js";
+} from "./chunk-YBNECNG7.js";
 import {
   __spreadProps,
   __spreadValues
@@ -406,6 +401,21 @@ function runEffect(node) {
   } finally {
     consumerAfterComputation(node, prevNode);
   }
+}
+
+// node_modules/@angular/core/fesm2022/_not_found-chunk.mjs
+var _currentInjector = void 0;
+function getCurrentInjector() {
+  return _currentInjector;
+}
+function setCurrentInjector(injector) {
+  const former = _currentInjector;
+  _currentInjector = injector;
+  return former;
+}
+var NOT_FOUND = /* @__PURE__ */ Symbol("NotFound");
+function isNotFound(e) {
+  return e === NOT_FOUND || e?.name === "ɵNotFound";
 }
 
 // node_modules/@angular/core/fesm2022/_untracked-chunk.mjs
@@ -1283,7 +1293,7 @@ This can happen if the dependency type is a primitive like a string or if an anc
 
 Please check that 1) the type for the parameter at index ${index} is correct and 2) the correct Angular decorators are defined for this class and its ancestors.`);
 }
-function inject(token, options) {
+function inject2(token, options) {
   return ɵɵinject(token, convertToBitFlags(options));
 }
 function convertToBitFlags(flags) {
@@ -1387,13 +1397,13 @@ function newArray(size, value) {
   }
   return list;
 }
-function arraySplice(array, index, count) {
-  const length = array.length - count;
+function arraySplice(array, index, count2) {
+  const length = array.length - count2;
   while (index < length) {
-    array[index] = array[index + count];
+    array[index] = array[index + count2];
     index++;
   }
-  while (count--) {
+  while (count2--) {
     array.pop();
   }
 }
@@ -2505,10 +2515,10 @@ function setBindingIndex(value) {
 function nextBindingIndex() {
   return instructionState.lFrame.bindingIndex++;
 }
-function incrementBindingIndex(count) {
+function incrementBindingIndex(count2) {
   const lFrame = instructionState.lFrame;
   const index = lFrame.bindingIndex;
-  lFrame.bindingIndex = lFrame.bindingIndex + count;
+  lFrame.bindingIndex = lFrame.bindingIndex + count2;
   return index;
 }
 function isInI18nBlock() {
@@ -2759,7 +2769,7 @@ var PendingTasksInternal = class _PendingTasksInternal {
   pendingTasks = /* @__PURE__ */ new Set();
   destroyed = false;
   pendingTask = new BehaviorSubject(false);
-  debugTaskTracker = inject(DEBUG_TASK_TRACKER, {
+  debugTaskTracker = inject2(DEBUG_TASK_TRACKER, {
     optional: true
   });
   get hasPendingTasks() {
@@ -2815,10 +2825,10 @@ var EventEmitter_ = class extends Subject {
     super();
     this.__isAsync = isAsync;
     if (isInInjectionContext()) {
-      this.destroyRef = inject(DestroyRef, {
+      this.destroyRef = inject2(DestroyRef, {
         optional: true
       }) ?? void 0;
-      this.pendingTasks = inject(PendingTasksInternal, {
+      this.pendingTasks = inject2(PendingTasksInternal, {
         optional: true
       }) ?? void 0;
     }
@@ -3165,8 +3175,8 @@ var ErrorHandler = class {
 };
 var INTERNAL_APPLICATION_ERROR_HANDLER = new InjectionToken(typeof ngDevMode === "undefined" || ngDevMode ? "internal error handler" : "", {
   factory: () => {
-    const zone = inject(NgZone);
-    const injector = inject(EnvironmentInjector);
+    const zone = inject2(NgZone);
+    const injector = inject2(EnvironmentInjector);
     let userErrorHandler;
     return (e) => {
       zone.runOutsideAngular(() => {
@@ -3185,7 +3195,7 @@ var INTERNAL_APPLICATION_ERROR_HANDLER = new InjectionToken(typeof ngDevMode ===
 var errorHandlerEnvironmentInitializer = {
   provide: ENVIRONMENT_INITIALIZER,
   useValue: () => {
-    const handler = inject(ErrorHandler, {
+    const handler = inject2(ErrorHandler, {
       optional: true
     });
     if ((typeof ngDevMode === "undefined" || ngDevMode) && handler === null) {
@@ -3199,11 +3209,11 @@ var globalErrorListeners = new InjectionToken(typeof ngDevMode !== "undefined" &
     if (false) {
       return;
     }
-    const window2 = inject(DOCUMENT).defaultView;
-    if (!window2) {
+    const window3 = inject2(DOCUMENT).defaultView;
+    if (!window3) {
       return;
     }
-    const errorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
+    const errorHandler = inject2(INTERNAL_APPLICATION_ERROR_HANDLER);
     const rejectionListener = (e) => {
       errorHandler(e.reason);
       e.preventDefault();
@@ -3219,22 +3229,22 @@ var globalErrorListeners = new InjectionToken(typeof ngDevMode !== "undefined" &
       e.preventDefault();
     };
     const setupEventListeners = () => {
-      window2.addEventListener("unhandledrejection", rejectionListener);
-      window2.addEventListener("error", errorListener);
+      window3.addEventListener("unhandledrejection", rejectionListener);
+      window3.addEventListener("error", errorListener);
     };
     if (typeof Zone !== "undefined") {
       Zone.root.run(setupEventListeners);
     } else {
       setupEventListeners();
     }
-    inject(DestroyRef).onDestroy(() => {
-      window2.removeEventListener("error", errorListener);
-      window2.removeEventListener("unhandledrejection", rejectionListener);
+    inject2(DestroyRef).onDestroy(() => {
+      window3.removeEventListener("error", errorListener);
+      window3.removeEventListener("unhandledrejection", rejectionListener);
     });
   }
 });
 function provideBrowserGlobalErrorListeners() {
-  return makeEnvironmentProviders([provideEnvironmentInitializer(() => void inject(globalErrorListeners))]);
+  return makeEnvironmentProviders([provideEnvironmentInitializer(() => void inject2(globalErrorListeners))]);
 }
 function ɵunwrapWritableSignal(value) {
   return null;
@@ -3289,9 +3299,9 @@ var PROVIDED_ZONELESS = new InjectionToken(typeof ngDevMode === "undefined" || n
 });
 var SCHEDULE_IN_ROOT_ZONE = new InjectionToken(typeof ngDevMode === "undefined" || ngDevMode ? "run changes outside zone in root" : "");
 var PendingTasks = class _PendingTasks {
-  internalPendingTasks = inject(PendingTasksInternal);
-  scheduler = inject(ChangeDetectionScheduler);
-  errorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
+  internalPendingTasks = inject2(PendingTasksInternal);
+  scheduler = inject2(ChangeDetectionScheduler);
+  errorHandler = inject2(INTERNAL_APPLICATION_ERROR_HANDLER);
   add() {
     const taskId = this.internalPendingTasks.add();
     return () => {
@@ -3399,7 +3409,7 @@ function effect(effectFn, options) {
   if (ngDevMode && options?.allowSignalWrites !== void 0) {
     console.warn(`The 'allowSignalWrites' flag is deprecated and no longer impacts effect() (writes are always allowed)`);
   }
-  const injector = options?.injector ?? inject(Injector);
+  const injector = options?.injector ?? inject2(Injector);
   let destroyRef = options?.manualCleanup !== true ? injector.get(DestroyRef) : null;
   let node;
   const viewContext = injector.get(ViewContext, null, {
@@ -4040,9 +4050,9 @@ function callHooks(currentView, arr, initPhase, currentNodeIndex) {
   ngDevMode && assertEqual(isInCheckNoChangesMode(), false, "Hooks should never be run when in check no changes mode.");
   const startIndex = currentNodeIndex !== void 0 ? currentView[PREORDER_HOOK_FLAGS] & 65535 : 0;
   const nodeIndexLimit = currentNodeIndex != null ? currentNodeIndex : -1;
-  const max = arr.length - 1;
+  const max2 = arr.length - 1;
   let lastNodeIndexFound = 0;
-  for (let i = startIndex; i < max; i++) {
+  for (let i = startIndex; i < max2; i++) {
     const hook = arr[i + 1];
     if (typeof hook === "number") {
       lastNodeIndexFound = arr[i];
@@ -4273,7 +4283,7 @@ var BLOOM_SIZE = 256;
 var BLOOM_MASK = BLOOM_SIZE - 1;
 var BLOOM_BUCKET_BITS = 5;
 var nextNgElementId = 0;
-var NOT_FOUND = {};
+var NOT_FOUND2 = {};
 function bloomAdd(injectorIndex, tView, type) {
   ngDevMode && assertEqual(tView.firstCreatePass, true, "expected firstCreatePass to be true");
   let id;
@@ -4410,13 +4420,13 @@ function lookupTokenUsingModuleInjector(lView, token, flags, notFoundValue) {
 function getOrCreateInjectable(tNode, lView, token, flags = 0, notFoundValue) {
   if (tNode !== null) {
     if (lView[FLAGS] & 2048 && !(flags & 2)) {
-      const embeddedInjectorValue = lookupTokenUsingEmbeddedInjector(tNode, lView, token, flags, NOT_FOUND);
-      if (embeddedInjectorValue !== NOT_FOUND) {
+      const embeddedInjectorValue = lookupTokenUsingEmbeddedInjector(tNode, lView, token, flags, NOT_FOUND2);
+      if (embeddedInjectorValue !== NOT_FOUND2) {
         return embeddedInjectorValue;
       }
     }
-    const value = lookupTokenUsingNodeInjector(tNode, lView, token, flags, NOT_FOUND);
-    if (value !== NOT_FOUND) {
+    const value = lookupTokenUsingNodeInjector(tNode, lView, token, flags, NOT_FOUND2);
+    if (value !== NOT_FOUND2) {
       return value;
     }
   }
@@ -4468,7 +4478,7 @@ function lookupTokenUsingNodeInjector(tNode, lView, token, flags, notFoundValue)
       ngDevMode && assertTNodeForLView(tView.data[injectorIndex + 8], lView);
       if (bloomHasToken(bloomHash, injectorIndex, tView.data)) {
         const instance = searchTokensOnInjector(injectorIndex, lView, token, previousTView, flags, hostTElementNode);
-        if (instance !== NOT_FOUND) {
+        if (instance !== NOT_FOUND2) {
           return instance;
         }
       }
@@ -4493,7 +4503,7 @@ function searchTokensOnInjector(injectorIndex, lView, token, previousTView, flag
   if (injectableIdx !== null) {
     return getNodeInjectable(lView, currentTView, injectableIdx, tNode, flags);
   } else {
-    return NOT_FOUND;
+    return NOT_FOUND2;
   }
 }
 function locateDirectiveOrProvider(tNode, tView, token, canAccessViewProviders, isHostSpecialCase) {
@@ -4643,16 +4653,16 @@ function lookupTokenUsingEmbeddedInjector(tNode, lView, token, flags, notFoundVa
   let currentLView = lView;
   while (currentTNode !== null && currentLView !== null && currentLView[FLAGS] & 2048 && !isRootView(currentLView)) {
     ngDevMode && assertTNodeForLView(currentTNode, currentLView);
-    const nodeInjectorValue = lookupTokenUsingNodeInjector(currentTNode, currentLView, token, flags | 2, NOT_FOUND);
-    if (nodeInjectorValue !== NOT_FOUND) {
+    const nodeInjectorValue = lookupTokenUsingNodeInjector(currentTNode, currentLView, token, flags | 2, NOT_FOUND2);
+    if (nodeInjectorValue !== NOT_FOUND2) {
       return nodeInjectorValue;
     }
     let parentTNode = currentTNode.parent;
     if (!parentTNode) {
       const embeddedViewInjector = currentLView[EMBEDDED_VIEW_INJECTOR];
       if (embeddedViewInjector) {
-        const embeddedViewInjectorValue = embeddedViewInjector.get(token, NOT_FOUND, flags & -5);
-        if (embeddedViewInjectorValue !== NOT_FOUND) {
+        const embeddedViewInjectorValue = embeddedViewInjector.get(token, NOT_FOUND2, flags & -5);
+        if (embeddedViewInjectorValue !== NOT_FOUND2) {
           return embeddedViewInjectorValue;
         }
       }
@@ -5416,7 +5426,7 @@ var validAppIdInitializer = {
   provide: ENVIRONMENT_INITIALIZER,
   multi: true,
   useValue: () => {
-    const appId = inject(APP_ID);
+    const appId = inject2(APP_ID);
     const isAlphanumeric = /^[a-zA-Z0-9\-_]+$/.test(appId);
     if (!isAlphanumeric) {
       throw new RuntimeError(211, `APP_ID value "${appId}" is not alphanumeric. The APP_ID must be a string of alphanumeric characters. (a-zA-Z0-9), hyphens (-) and underscores (_) are allowed.`);
@@ -5431,7 +5441,7 @@ var PLATFORM_ID = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMo
 var ANIMATION_MODULE_TYPE = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "AnimationModuleType" : "");
 var CSP_NONCE = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "CSP nonce" : "", {
   factory: () => {
-    return inject(DOCUMENT).body?.querySelector("[ngCspNonce]")?.getAttribute("ngCspNonce") || null;
+    return inject2(DOCUMENT).body?.querySelector("[ngCspNonce]")?.getAttribute("ngCspNonce") || null;
   }
 });
 var IMAGE_CONFIG_DEFAULTS = {
@@ -5453,7 +5463,7 @@ var TransferState = class _TransferState {
     factory: () => {
       const transferState = new _TransferState();
       if (true) {
-        transferState.store = retrieveTransferredState(inject(DOCUMENT), inject(APP_ID));
+        transferState.store = retrieveTransferredState(inject2(DOCUMENT), inject2(APP_ID));
       }
       return transferState;
     }
@@ -5762,8 +5772,8 @@ var DEHYDRATED_BLOCK_REGISTRY = new InjectionToken(typeof ngDevMode !== "undefin
 var DehydratedBlockRegistry = class _DehydratedBlockRegistry {
   registry = /* @__PURE__ */ new Map();
   cleanupFns = /* @__PURE__ */ new Map();
-  jsActionMap = inject(JSACTION_BLOCK_ELEMENT_MAP);
-  contract = inject(JSACTION_EVENT_CONTRACT);
+  jsActionMap = inject2(JSACTION_BLOCK_ELEMENT_MAP);
+  contract = inject2(JSACTION_EVENT_CONTRACT);
   add(blockId, info) {
     this.registry.set(blockId, info);
     if (this.awaitingCallbacks.has(blockId)) {
@@ -6535,7 +6545,7 @@ function tagSet(tags) {
   for (const t of tags.split(",")) res[t] = true;
   return res;
 }
-function merge(...sets) {
+function merge2(...sets) {
   const res = {};
   for (const s of sets) {
     for (const v in s) {
@@ -6547,14 +6557,14 @@ function merge(...sets) {
 var VOID_ELEMENTS = tagSet("area,br,col,hr,img,wbr");
 var OPTIONAL_END_TAG_BLOCK_ELEMENTS = tagSet("colgroup,dd,dt,li,p,tbody,td,tfoot,th,thead,tr");
 var OPTIONAL_END_TAG_INLINE_ELEMENTS = tagSet("rp,rt");
-var OPTIONAL_END_TAG_ELEMENTS = merge(OPTIONAL_END_TAG_INLINE_ELEMENTS, OPTIONAL_END_TAG_BLOCK_ELEMENTS);
-var BLOCK_ELEMENTS = merge(OPTIONAL_END_TAG_BLOCK_ELEMENTS, tagSet("address,article,aside,blockquote,caption,center,del,details,dialog,dir,div,dl,figure,figcaption,footer,h1,h2,h3,h4,h5,h6,header,hgroup,hr,ins,main,map,menu,nav,ol,pre,section,summary,table,ul"));
-var INLINE_ELEMENTS = merge(OPTIONAL_END_TAG_INLINE_ELEMENTS, tagSet("a,abbr,acronym,audio,b,bdi,bdo,big,br,cite,code,del,dfn,em,font,i,img,ins,kbd,label,map,mark,picture,q,ruby,rp,rt,s,samp,small,source,span,strike,strong,sub,sup,time,track,tt,u,var,video"));
-var VALID_ELEMENTS = merge(VOID_ELEMENTS, BLOCK_ELEMENTS, INLINE_ELEMENTS, OPTIONAL_END_TAG_ELEMENTS);
+var OPTIONAL_END_TAG_ELEMENTS = merge2(OPTIONAL_END_TAG_INLINE_ELEMENTS, OPTIONAL_END_TAG_BLOCK_ELEMENTS);
+var BLOCK_ELEMENTS = merge2(OPTIONAL_END_TAG_BLOCK_ELEMENTS, tagSet("address,article,aside,blockquote,caption,center,del,details,dialog,dir,div,dl,figure,figcaption,footer,h1,h2,h3,h4,h5,h6,header,hgroup,hr,ins,main,map,menu,nav,ol,pre,section,summary,table,ul"));
+var INLINE_ELEMENTS = merge2(OPTIONAL_END_TAG_INLINE_ELEMENTS, tagSet("a,abbr,acronym,audio,b,bdi,bdo,big,br,cite,code,del,dfn,em,font,i,img,ins,kbd,label,map,mark,picture,q,ruby,rp,rt,s,samp,small,source,span,strike,strong,sub,sup,time,track,tt,u,var,video"));
+var VALID_ELEMENTS = merge2(VOID_ELEMENTS, BLOCK_ELEMENTS, INLINE_ELEMENTS, OPTIONAL_END_TAG_ELEMENTS);
 var URI_ATTRS = tagSet("background,cite,href,itemtype,longdesc,poster,src,xlink:href");
 var HTML_ATTRS = tagSet("abbr,accesskey,align,alt,autoplay,axis,bgcolor,border,cellpadding,cellspacing,class,clear,color,cols,colspan,compact,controls,coords,datetime,default,dir,download,face,headers,height,hidden,hreflang,hspace,ismap,itemscope,itemprop,kind,label,lang,language,loop,media,muted,nohref,nowrap,open,preload,rel,rev,role,rows,rowspan,rules,scope,scrolling,shape,size,sizes,span,srclang,srcset,start,summary,tabindex,target,title,translate,type,usemap,valign,value,vspace,width");
 var ARIA_ATTRS = tagSet("aria-activedescendant,aria-atomic,aria-autocomplete,aria-busy,aria-checked,aria-colcount,aria-colindex,aria-colspan,aria-controls,aria-current,aria-describedby,aria-details,aria-disabled,aria-dropeffect,aria-errormessage,aria-expanded,aria-flowto,aria-grabbed,aria-haspopup,aria-hidden,aria-invalid,aria-keyshortcuts,aria-label,aria-labelledby,aria-level,aria-live,aria-modal,aria-multiline,aria-multiselectable,aria-orientation,aria-owns,aria-placeholder,aria-posinset,aria-pressed,aria-readonly,aria-relevant,aria-required,aria-roledescription,aria-rowcount,aria-rowindex,aria-rowspan,aria-selected,aria-setsize,aria-sort,aria-valuemax,aria-valuemin,aria-valuenow,aria-valuetext");
-var VALID_ATTRS = merge(URI_ATTRS, HTML_ATTRS, ARIA_ATTRS);
+var VALID_ATTRS = merge2(URI_ATTRS, HTML_ATTRS, ARIA_ATTRS);
 var SKIP_TRAVERSING_CONTENT_IF_INVALID_ELEMENTS = tagSet("script,style,template");
 var SanitizingHtmlSerializer = class {
   sanitizedSomething = false;
@@ -7033,8 +7043,8 @@ function assertComponentDef(type) {
     throw new RuntimeError(906, `The ${stringifyForError(type)} is not an Angular component, make sure it has the \`@Component\` decorator.`);
   }
 }
-function throwMultipleComponentError(tNode, first, second) {
-  throw new RuntimeError(-300, `Multiple components match node with tagname ${tNode.value}: ${stringifyForError(first)} and ${stringifyForError(second)}`);
+function throwMultipleComponentError(tNode, first2, second) {
+  throw new RuntimeError(-300, `Multiple components match node with tagname ${tNode.value}: ${stringifyForError(first2)} and ${stringifyForError(second)}`);
 }
 function throwErrorIfNoChangesMode(creationMode, oldValue, currValue, propName, lView) {
   const hostComponentDef = getDeclarationComponentDef(lView);
@@ -7859,16 +7869,16 @@ var AfterRenderManager = class _AfterRenderManager {
 };
 var AFTER_RENDER_PHASES = /* @__PURE__ */ (() => [0, 1, 2, 3])();
 var AfterRenderImpl = class _AfterRenderImpl {
-  ngZone = inject(NgZone);
-  scheduler = inject(ChangeDetectionScheduler);
-  errorHandler = inject(ErrorHandler, {
+  ngZone = inject2(NgZone);
+  scheduler = inject2(ChangeDetectionScheduler);
+  errorHandler = inject2(ErrorHandler, {
     optional: true
   });
   sequences = /* @__PURE__ */ new Set();
   deferredRegistrations = /* @__PURE__ */ new Set();
   executing = false;
   constructor() {
-    inject(TracingService, {
+    inject2(TracingService, {
       optional: true
     });
   }
@@ -7988,7 +7998,7 @@ function afterEveryRender(callbackOrSpec, options) {
   if (ngDevMode && !options?.injector) {
     assertInInjectionContext(afterEveryRender);
   }
-  const injector = options?.injector ?? inject(Injector);
+  const injector = options?.injector ?? inject2(Injector);
   if (false) {
     return NOOP_AFTER_RENDER_REF;
   }
@@ -7999,7 +8009,7 @@ function afterNextRender(callbackOrSpec, options) {
   if (ngDevMode && !options?.injector) {
     assertInInjectionContext(afterNextRender);
   }
-  const injector = options?.injector ?? inject(Injector);
+  const injector = options?.injector ?? inject2(Injector);
   if (false) {
     return NOOP_AFTER_RENDER_REF;
   }
@@ -8033,7 +8043,7 @@ var ANIMATION_QUEUE = new InjectionToken(typeof ngDevMode !== "undefined" && ngD
       queue: /* @__PURE__ */ new Set(),
       isScheduled: false,
       scheduler: null,
-      injector: inject(EnvironmentInjector)
+      injector: inject2(EnvironmentInjector)
     };
   }
 });
@@ -10262,9 +10272,9 @@ function decompressNodeLocation(path) {
   const [_, refNodeId, refNodeName, rest] = matches;
   const ref = refNodeId ? parseInt(refNodeId, 10) : refNodeName;
   const steps = [];
-  for (const [_2, step, count] of rest.matchAll(/(f|n)(\d*)/g)) {
-    const repeat = parseInt(count, 10) || 1;
-    steps.push(step, repeat);
+  for (const [_2, step, count2] of rest.matchAll(/(f|n)(\d*)/g)) {
+    const repeat2 = parseInt(count2, 10) || 1;
+    steps.push(step, repeat2);
   }
   return [ref, ...steps];
 }
@@ -10328,9 +10338,9 @@ function locateNextRNode(hydrationInfo, tView, lView, tNode) {
   }
   return native;
 }
-function siblingAfter(skip, from) {
+function siblingAfter(skip2, from) {
   let currentNode = from;
-  for (let i = 0; i < skip; i++) {
+  for (let i = 0; i < skip2; i++) {
     ngDevMode && validateSiblingNodeExists(currentNode);
     currentNode = currentNode.nextSibling;
   }
@@ -10340,8 +10350,8 @@ function stringifyNavigationInstructions(instructions) {
   const container = [];
   for (let i = 0; i < instructions.length; i += 2) {
     const step = instructions[i];
-    const repeat = instructions[i + 1];
-    for (let r = 0; r < repeat; r++) {
+    const repeat2 = instructions[i + 1];
+    for (let r = 0; r < repeat2; r++) {
       container.push(step === NODE_NAVIGATION_STEP_FIRST_CHILD ? "firstChild" : "nextSibling");
     }
   }
@@ -10351,8 +10361,8 @@ function navigateToNode(from, instructions) {
   let node = from;
   for (let i = 0; i < instructions.length; i += 2) {
     const step = instructions[i];
-    const repeat = instructions[i + 1];
-    for (let r = 0; r < repeat; r++) {
+    const repeat2 = instructions[i + 1];
+    for (let r = 0; r < repeat2; r++) {
       if (ngDevMode && !node) {
         throw nodeNotFoundAtPathError(from, stringifyNavigationInstructions(instructions));
       }
@@ -10481,7 +10491,7 @@ function enablePrepareI18nBlockForHydrationImpl() {
   _prepareI18nBlockForHydrationImpl = prepareI18nBlockForHydrationImpl;
 }
 function isI18nHydrationEnabled(injector) {
-  injector = injector ?? inject(Injector);
+  injector = injector ?? inject2(Injector);
   return injector.get(IS_I18N_HYDRATION_ENABLED, false);
 }
 function getOrComputeI18nChildren(tView, context) {
@@ -10621,9 +10631,9 @@ function appendI18nNodeToCollection(context, state, astNode) {
   }
   return currentNode;
 }
-function skipSiblingNodes(state, skip) {
+function skipSiblingNodes(state, skip2) {
   let currentNode = state.currentNode;
-  for (let i = 0; i < skip; i++) {
+  for (let i = 0; i < skip2; i++) {
     if (!currentNode) {
       break;
     }
@@ -14041,7 +14051,7 @@ var IdleScheduler = class _IdleScheduler {
   idleId = null;
   current = /* @__PURE__ */ new Set();
   deferred = /* @__PURE__ */ new Set();
-  ngZone = inject(NgZone);
+  ngZone = inject2(NgZone);
   requestIdleCallbackFn = _requestIdleCallback().bind(globalThis);
   cancelIdleCallbackFn = _cancelIdleCallback().bind(globalThis);
   add(callback) {
@@ -14098,14 +14108,14 @@ var IdleScheduler = class _IdleScheduler {
     factory: () => new _IdleScheduler()
   });
 };
-function onTimer(delay) {
-  return (callback, injector) => scheduleTimerTrigger(delay, callback, injector);
+function onTimer(delay2) {
+  return (callback, injector) => scheduleTimerTrigger(delay2, callback, injector);
 }
-function scheduleTimerTrigger(delay, callback, injector) {
+function scheduleTimerTrigger(delay2, callback, injector) {
   const scheduler = injector.get(TimerScheduler);
   const ngZone = injector.get(NgZone);
   const cleanupFn = () => scheduler.remove(callback);
-  scheduler.add(delay, callback, ngZone);
+  scheduler.add(delay2, callback, ngZone);
   return cleanupFn;
 }
 var TimerScheduler = class _TimerScheduler {
@@ -14114,9 +14124,9 @@ var TimerScheduler = class _TimerScheduler {
   invokeTimerAt = null;
   current = [];
   deferred = [];
-  add(delay, callback, ngZone) {
+  add(delay2, callback, ngZone) {
     const target = this.executingCallbacks ? this.deferred : this.current;
-    this.addToQueue(target, Date.now() + delay, callback);
+    this.addToQueue(target, Date.now() + delay2, callback);
     this.scheduleTimer(ngZone);
   }
   remove(callback) {
@@ -14201,10 +14211,10 @@ var TimerScheduler = class _TimerScheduler {
       const invokeAt = this.current[0];
       if (this.timeoutId === null || this.invokeTimerAt && this.invokeTimerAt - invokeAt > FRAME_DURATION_MS) {
         this.clearTimeout();
-        const timeout = Math.max(invokeAt - now, FRAME_DURATION_MS);
+        const timeout2 = Math.max(invokeAt - now, FRAME_DURATION_MS);
         this.invokeTimerAt = invokeAt;
         this.timeoutId = ngZone.runOutsideAngular(() => {
-          return setTimeout(() => ngZone.run(callback), timeout);
+          return setTimeout(() => ngZone.run(callback), timeout2);
         });
       }
     }
@@ -14374,7 +14384,7 @@ function applyDeferBlockStateWithScheduling(newState, lDetails, lContainer, tNod
     lDetails[NEXT_DEFER_BLOCK_STATE] = newState;
   }
 }
-function scheduleDeferBlockUpdate(timeout, lDetails, tNode, lContainer, hostLView) {
+function scheduleDeferBlockUpdate(timeout2, lDetails, tNode, lContainer, hostLView) {
   const callback = () => {
     const nextState = lDetails[NEXT_DEFER_BLOCK_STATE];
     lDetails[STATE_IS_FROZEN_UNTIL] = null;
@@ -14383,7 +14393,7 @@ function scheduleDeferBlockUpdate(timeout, lDetails, tNode, lContainer, hostLVie
       renderDeferBlockState(nextState, tNode, lContainer);
     }
   };
-  return scheduleTimerTrigger(timeout, callback, hostLView[INJECTOR]);
+  return scheduleTimerTrigger(timeout2, callback, hostLView[INJECTOR]);
 }
 function isValidStateChange(currentState, newState) {
   return currentState < newState;
@@ -15404,7 +15414,7 @@ var Testability = class _Testability {
     this._ngZone = _ngZone;
     this.registry = registry;
     if (isInInjectionContext()) {
-      this._destroyRef = inject(DestroyRef, {
+      this._destroyRef = inject2(DestroyRef, {
         optional: true
       }) ?? void 0;
     }
@@ -15472,13 +15482,13 @@ var Testability = class _Testability {
       };
     });
   }
-  addCallback(cb, timeout, updateCb) {
+  addCallback(cb, timeout2, updateCb) {
     let timeoutId = -1;
-    if (timeout && timeout > 0) {
+    if (timeout2 && timeout2 > 0) {
       timeoutId = setTimeout(() => {
         this._callbacks = this._callbacks.filter((cb2) => cb2.timeoutId !== timeoutId);
         cb();
-      }, timeout);
+      }, timeout2);
     }
     this._callbacks.push({
       doneCb: cb,
@@ -15486,11 +15496,11 @@ var Testability = class _Testability {
       updateCb
     });
   }
-  whenStable(doneCb, timeout, updateCb) {
+  whenStable(doneCb, timeout2, updateCb) {
     if (updateCb && !this._taskTrackingZone) {
       throw new Error('Task tracking zone is required when passing an update callback to whenStable(). Is "zone.js/plugins/task-tracking" loaded?');
     }
-    this.addCallback(doneCb, timeout, updateCb);
+    this.addCallback(doneCb, timeout2, updateCb);
     this._runCallbacksIfReady();
   }
   registerApplication(token) {
@@ -15592,10 +15602,10 @@ var ApplicationInitStatus = class _ApplicationInitStatus {
     this.resolve = res;
     this.reject = rej;
   });
-  appInits = inject(APP_INITIALIZER, {
+  appInits = inject2(APP_INITIALIZER, {
     optional: true
   }) ?? [];
-  injector = inject(Injector);
+  injector = inject2(Injector);
   constructor() {
     if ((typeof ngDevMode === "undefined" || ngDevMode) && !Array.isArray(this.appInits)) {
       throw new RuntimeError(-209, `Unexpected type of the \`APP_INITIALIZER\` token value (expected an array, but got ${typeof this.appInits}). Please check that the \`APP_INITIALIZER\` token is configured as a \`multi: true\` provider.`);
@@ -15680,10 +15690,10 @@ var ApplicationRef = class _ApplicationRef {
   _destroyed = false;
   _destroyListeners = [];
   _views = [];
-  internalErrorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
-  afterRenderManager = inject(AfterRenderManager);
-  zonelessEnabled = inject(ZONELESS_ENABLED);
-  rootEffectScheduler = inject(EffectScheduler);
+  internalErrorHandler = inject2(INTERNAL_APPLICATION_ERROR_HANDLER);
+  afterRenderManager = inject2(AfterRenderManager);
+  zonelessEnabled = inject2(ZONELESS_ENABLED);
+  rootEffectScheduler = inject2(EffectScheduler);
   dirtyFlags = 0;
   tracingSnapshot = null;
   allTestViews = /* @__PURE__ */ new Set();
@@ -15698,12 +15708,12 @@ var ApplicationRef = class _ApplicationRef {
   }
   componentTypes = [];
   components = [];
-  internalPendingTask = inject(PendingTasksInternal);
+  internalPendingTask = inject2(PendingTasksInternal);
   get isStable() {
     return this.internalPendingTask.hasPendingTasksObservable.pipe(map((pending) => !pending));
   }
   constructor() {
-    inject(TracingService, {
+    inject2(TracingService, {
       optional: true
     });
   }
@@ -15721,7 +15731,7 @@ var ApplicationRef = class _ApplicationRef {
       subscription.unsubscribe();
     });
   }
-  _injector = inject(EnvironmentInjector);
+  _injector = inject2(EnvironmentInjector);
   _rendererFactory = null;
   get injector() {
     return this._injector;
@@ -16599,40 +16609,40 @@ function ɵɵdeferHydrateOnImmediate() {
     triggerHydrationFromBlockName(injector, ssrUniqueId);
   }
 }
-function ɵɵdeferOnTimer(delay) {
+function ɵɵdeferOnTimer(delay2) {
   const lView = getLView();
   const tNode = getCurrentTNode();
   if (ngDevMode) {
-    trackTriggerForDebugging(lView[TVIEW], tNode, `on timer(${delay}ms)`);
+    trackTriggerForDebugging(lView[TVIEW], tNode, `on timer(${delay2}ms)`);
   }
   if (!shouldAttachTrigger(0, lView, tNode)) return;
-  scheduleDelayedTrigger(onTimer(delay));
+  scheduleDelayedTrigger(onTimer(delay2));
 }
-function ɵɵdeferPrefetchOnTimer(delay) {
+function ɵɵdeferPrefetchOnTimer(delay2) {
   const lView = getLView();
   const tNode = getCurrentTNode();
   if (ngDevMode) {
-    trackTriggerForDebugging(lView[TVIEW], tNode, `prefetch on timer(${delay}ms)`);
+    trackTriggerForDebugging(lView[TVIEW], tNode, `prefetch on timer(${delay2}ms)`);
   }
   if (!shouldAttachTrigger(1, lView, tNode)) return;
-  scheduleDelayedPrefetching(onTimer(delay));
+  scheduleDelayedPrefetching(onTimer(delay2));
 }
-function ɵɵdeferHydrateOnTimer(delay) {
+function ɵɵdeferHydrateOnTimer(delay2) {
   const lView = getLView();
   const tNode = getCurrentTNode();
   if (ngDevMode) {
-    trackTriggerForDebugging(lView[TVIEW], tNode, `hydrate on timer(${delay}ms)`);
+    trackTriggerForDebugging(lView[TVIEW], tNode, `hydrate on timer(${delay2}ms)`);
   }
   if (!shouldAttachTrigger(2, lView, tNode)) return;
   const hydrateTriggers = getHydrateTriggers(getTView(), tNode);
   hydrateTriggers.set(5, {
     type: 5,
-    delay
+    delay: delay2
   });
   if (false) {
     triggerDeferBlock(2, lView, tNode);
   } else {
-    scheduleDelayedHydrating(onTimer(delay), lView, tNode);
+    scheduleDelayedHydrating(onTimer(delay2), lView, tNode);
   }
 }
 function ɵɵdeferOnHover(triggerIndex, walkUpTimes) {
@@ -18521,14 +18531,14 @@ function generateBindingUpdateOpCodes(updateOpCodes, str, destinationNode, attrN
   return mask;
 }
 function countBindings(opCodes) {
-  let count = 0;
+  let count2 = 0;
   for (let i = 0; i < opCodes.length; i++) {
     const opCode = opCodes[i];
     if (typeof opCode === "number" && opCode < 0) {
-      count++;
+      count2++;
     }
   }
-  return count;
+  return count2;
 }
 function toMaskBit(bindingIndex) {
   return 1 << Math.min(bindingIndex, 31);
@@ -19071,8 +19081,8 @@ function ɵɵprojection(nodeIndex, selectorIndex = 0, attrs, fallbackTemplateFn,
   const hydrationInfo = lView[HYDRATION];
   const isNodeCreationMode = !hydrationInfo || isInSkipHydrationBlock();
   const componentHostNode = lView[DECLARATION_COMPONENT_VIEW][T_HOST];
-  const isEmpty = componentHostNode.projection[tProjectionNode.projection] === null;
-  if (isEmpty && fallbackIndex !== null) {
+  const isEmpty2 = componentHostNode.projection[tProjectionNode.projection] === null;
+  if (isEmpty2 && fallbackIndex !== null) {
     insertFallbackContent(lView, tView, fallbackIndex);
   } else if (isNodeCreationMode && !isDetachedByI18n(tProjectionNode)) {
     applyProjection(tView, lView, tProjectionNode);
@@ -20390,8 +20400,8 @@ function ɵsetClassDebugInfo(type, debugInfo) {
     def.debugInfo = debugInfo;
   }
 }
-function ɵɵgetReplaceMetadataURL(id, timestamp, base) {
-  const url = `./@ng/component?c=${id}&t=${encodeURIComponent(timestamp)}`;
+function ɵɵgetReplaceMetadataURL(id, timestamp2, base) {
+  const url = `./@ng/component?c=${id}&t=${encodeURIComponent(timestamp2)}`;
   return new URL(url, base).href;
 }
 function ɵɵreplaceMetadata(type, applyMetadata, namespaces, locals, importMeta = null, id = null) {
@@ -21539,12 +21549,12 @@ function trackMicrotaskNotificationForDebugging() {
   }
 }
 var ChangeDetectionSchedulerImpl = class _ChangeDetectionSchedulerImpl {
-  applicationErrorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
-  appRef = inject(ApplicationRef);
-  taskService = inject(PendingTasksInternal);
-  ngZone = inject(NgZone);
-  zonelessEnabled = inject(ZONELESS_ENABLED);
-  tracing = inject(TracingService, {
+  applicationErrorHandler = inject2(INTERNAL_APPLICATION_ERROR_HANDLER);
+  appRef = inject2(ApplicationRef);
+  taskService = inject2(PendingTasksInternal);
+  ngZone = inject2(NgZone);
+  zonelessEnabled = inject2(ZONELESS_ENABLED);
+  tracing = inject2(TracingService, {
     optional: true
   });
   zoneIsDefined = typeof Zone !== "undefined" && !!Zone.root.run;
@@ -21555,7 +21565,7 @@ var ChangeDetectionSchedulerImpl = class _ChangeDetectionSchedulerImpl {
   }];
   subscriptions = new Subscription();
   angularZoneId = this.zoneIsDefined ? this.ngZone._inner?.get(angularZoneInstanceIdProperty) : null;
-  scheduleInRootZone = !this.zonelessEnabled && this.zoneIsDefined && (inject(SCHEDULE_IN_ROOT_ZONE, {
+  scheduleInRootZone = !this.zonelessEnabled && this.zoneIsDefined && (inject2(SCHEDULE_IN_ROOT_ZONE, {
     optional: true
   }) ?? false);
   cancelScheduledCallback = null;
@@ -21749,7 +21759,7 @@ function getGlobalLocale() {
   }
 }
 var LOCALE_ID = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "LocaleId" : "", {
-  factory: () => inject(LOCALE_ID, {
+  factory: () => inject2(LOCALE_ID, {
     optional: true,
     skipSelf: true
   }) || getGlobalLocale()
@@ -22085,10 +22095,10 @@ function getDebugNode(nativeNode) {
 var OutputEmitterRef = class {
   destroyed = false;
   listeners = null;
-  errorHandler = inject(ErrorHandler, {
+  errorHandler = inject2(ErrorHandler, {
     optional: true
   });
-  destroyRef = inject(DestroyRef);
+  destroyRef = inject2(DestroyRef);
   constructor() {
     this.destroyRef.onDestroy(() => {
       this.destroyed = true;
@@ -22174,7 +22184,7 @@ function resource(options) {
   }
   const oldNameForParams = options.request;
   const params = options.params ?? oldNameForParams ?? (() => null);
-  return new ResourceImpl(params, getLoader(options), options.defaultValue, options.equal ? wrapEqualityFn(options.equal) : void 0, options.debugName, options.injector ?? inject(Injector));
+  return new ResourceImpl(params, getLoader(options), options.defaultValue, options.equal ? wrapEqualityFn(options.equal) : void 0, options.debugName, options.injector ?? inject2(Injector));
 }
 var BaseWritableResource = class {
   value;
@@ -22649,8 +22659,8 @@ function setContainer(eventInfo, container) {
 function getTimestamp(eventInfo) {
   return eventInfo.timeStamp;
 }
-function setTimestamp(eventInfo, timestamp) {
-  eventInfo.timeStamp = timestamp;
+function setTimestamp(eventInfo, timestamp2) {
+  eventInfo.timeStamp = timestamp2;
 }
 function getAction(eventInfo) {
   return eventInfo.eia;
@@ -22689,13 +22699,13 @@ function cloneEventInfo(eventInfo) {
     eir: eventInfo.eir
   };
 }
-function createEventInfoFromParameters(eventType, event, targetElement, container, timestamp, action, isReplay, a11yClickKey) {
+function createEventInfoFromParameters(eventType, event, targetElement, container, timestamp2, action, isReplay, a11yClickKey) {
   return {
     eventType,
     event,
     targetElement,
     eic: container,
-    timeStamp: timestamp,
+    timeStamp: timestamp2,
     eia: action,
     eirp: isReplay,
     eiack: a11yClickKey
@@ -22733,8 +22743,8 @@ var EventInfoWrapper = class _EventInfoWrapper {
   getTimestamp() {
     return getTimestamp(this.eventInfo);
   }
-  setTimestamp(timestamp) {
-    setTimestamp(this.eventInfo, timestamp);
+  setTimestamp(timestamp2) {
+    setTimestamp(this.eventInfo, timestamp2);
   }
   getAction() {
     const action = getAction(this.eventInfo);
@@ -23422,10 +23432,10 @@ function _lastDefined(args) {
   return void 0;
 }
 var NgZoneChangeDetectionScheduler = class _NgZoneChangeDetectionScheduler {
-  zone = inject(NgZone);
-  changeDetectionScheduler = inject(ChangeDetectionScheduler);
-  applicationRef = inject(ApplicationRef);
-  applicationErrorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
+  zone = inject2(NgZone);
+  changeDetectionScheduler = inject2(ChangeDetectionScheduler);
+  applicationRef = inject2(ApplicationRef);
+  applicationErrorHandler = inject2(INTERNAL_APPLICATION_ERROR_HANDLER);
   _onMicrotaskEmptySubscription;
   initialize() {
     if (this._onMicrotaskEmptySubscription) {
@@ -23487,7 +23497,7 @@ function internalProvideZoneChangeDetection({
     provide: ENVIRONMENT_INITIALIZER,
     multi: true,
     useFactory: () => {
-      const ngZoneChangeDetectionScheduler = inject(NgZoneChangeDetectionScheduler, {
+      const ngZoneChangeDetectionScheduler = inject2(NgZoneChangeDetectionScheduler, {
         optional: true
       });
       if ((typeof ngDevMode === "undefined" || ngDevMode) && ngZoneChangeDetectionScheduler === null) {
@@ -23499,7 +23509,7 @@ function internalProvideZoneChangeDetection({
     provide: ENVIRONMENT_INITIALIZER,
     multi: true,
     useFactory: () => {
-      const service = inject(ZoneStablePendingTask);
+      const service = inject2(ZoneStablePendingTask);
       return () => {
         service.initialize();
       };
@@ -23537,8 +23547,8 @@ function getNgZoneOptions(options) {
 var ZoneStablePendingTask = class _ZoneStablePendingTask {
   subscription = new Subscription();
   initialized = false;
-  zone = inject(NgZone);
-  pendingTasks = inject(PendingTasksInternal);
+  zone = inject2(NgZone);
+  pendingTasks = inject2(PendingTasksInternal);
   initialize() {
     if (this.initialized) {
       return;
@@ -23589,7 +23599,7 @@ var OVERSIZED_IMAGE_TOLERANCE = 1200;
 var ImagePerformanceWarning = class _ImagePerformanceWarning {
   window = null;
   observer = null;
-  options = inject(IMAGE_CONFIG);
+  options = inject2(IMAGE_CONFIG);
   lcpImageUrl;
   start() {
     if (typeof PerformanceObserver === "undefined" || this.options?.disableImageSizeWarning && this.options?.disableImageLazyLoadWarning) {
@@ -23978,10 +23988,10 @@ function runPlatformInitializers(injector) {
 }
 function exhaustiveCheckNoChangesInterval(interval) {
   return provideEnvironmentInitializer(() => {
-    const applicationRef = inject(ApplicationRef);
-    const errorHandler = inject(ErrorHandler);
-    const scheduler = inject(ChangeDetectionSchedulerImpl);
-    const ngZone = inject(NgZone);
+    const applicationRef = inject2(ApplicationRef);
+    const errorHandler = inject2(ErrorHandler);
+    const scheduler = inject2(ChangeDetectionSchedulerImpl);
+    const ngZone = inject2(NgZone);
     function scheduleCheckNoChanges() {
       ngZone.runOutsideAngular(() => {
         setTimeout(() => {
@@ -24031,7 +24041,7 @@ function withEventReplay() {
     useFactory: () => {
       let isEnabled = true;
       if (true) {
-        const appId = inject(APP_ID);
+        const appId = inject2(APP_ID);
         isEnabled = !!window._ejsas?.[appId];
       }
       if (isEnabled) {
@@ -24044,12 +24054,12 @@ function withEventReplay() {
     providers.push({
       provide: ENVIRONMENT_INITIALIZER,
       useValue: () => {
-        const appRef = inject(ApplicationRef);
+        const appRef = inject2(ApplicationRef);
         const {
           injector
         } = appRef;
         if (!appsWithEventReplay.has(appRef)) {
-          const jsActionMap = inject(JSACTION_BLOCK_ELEMENT_MAP);
+          const jsActionMap = inject2(JSACTION_BLOCK_ELEMENT_MAP);
           if (shouldEnableEventReplay(injector)) {
             enableStashEventListenerImpl();
             const appId = injector.get(APP_ID);
@@ -24066,7 +24076,7 @@ function withEventReplay() {
     }, {
       provide: APP_BOOTSTRAP_LISTENER,
       useFactory: () => {
-        const appRef = inject(ApplicationRef);
+        const appRef = inject2(ApplicationRef);
         const {
           injector
         } = appRef;
@@ -24257,7 +24267,7 @@ function withDomHydration() {
     useFactory: () => {
       let isEnabled = true;
       if (true) {
-        const transferState = inject(TransferState, {
+        const transferState = inject2(TransferState, {
           optional: true
         });
         isEnabled = !!transferState?.get(NGH_DATA_KEY, null);
@@ -24274,12 +24284,12 @@ function withDomHydration() {
       if (false) {
         return;
       }
-      const doc = inject(DOCUMENT);
-      if (inject(IS_HYDRATION_DOM_REUSE_ENABLED)) {
+      const doc = inject2(DOCUMENT);
+      if (inject2(IS_HYDRATION_DOM_REUSE_ENABLED)) {
         verifySsrContentsIntegrity(doc);
         enableHydrationRuntimeSupport();
       } else if (typeof ngDevMode !== "undefined" && ngDevMode && !isClientRenderModeEnabled(doc)) {
-        const console2 = inject(Console);
+        const console2 = inject2(Console);
         const message = formatRuntimeError(-505, "Angular hydration was requested on the client, but there was no serialized information present in the server response, thus hydration was not enabled. Make sure the `provideClientHydration()` is included into the list of providers in the server part of the application configuration.");
         console2.warn(message);
       }
@@ -24290,14 +24300,14 @@ function withDomHydration() {
     providers.push({
       provide: PRESERVE_HOST_CONTENT,
       useFactory: () => {
-        return inject(IS_HYDRATION_DOM_REUSE_ENABLED);
+        return inject2(IS_HYDRATION_DOM_REUSE_ENABLED);
       }
     }, {
       provide: APP_BOOTSTRAP_LISTENER,
       useFactory: () => {
-        const scheduler = inject(ChangeDetectionScheduler);
-        if (inject(IS_HYDRATION_DOM_REUSE_ENABLED)) {
-          const appRef = inject(ApplicationRef);
+        const scheduler = inject2(ChangeDetectionScheduler);
+        if (inject2(IS_HYDRATION_DOM_REUSE_ENABLED)) {
+          const appRef = inject2(ApplicationRef);
           return () => {
             whenStableWithTimeout(appRef).then(() => {
               if (appRef.destroyed) {
@@ -24323,11 +24333,11 @@ function withDomHydration() {
 function withI18nSupport() {
   return [{
     provide: IS_I18N_HYDRATION_ENABLED,
-    useFactory: () => inject(IS_HYDRATION_DOM_REUSE_ENABLED)
+    useFactory: () => inject2(IS_HYDRATION_DOM_REUSE_ENABLED)
   }, {
     provide: ENVIRONMENT_INITIALIZER,
     useValue: () => {
-      if (inject(IS_HYDRATION_DOM_REUSE_ENABLED)) {
+      if (inject2(IS_HYDRATION_DOM_REUSE_ENABLED)) {
         enableI18nHydrationRuntimeSupport();
         setIsI18nHydrationSupportEnabled(true);
         performanceMarkFeature("NgI18nHydration");
@@ -24355,8 +24365,8 @@ function withIncrementalHydration() {
     providers.push({
       provide: APP_BOOTSTRAP_LISTENER,
       useFactory: () => {
-        const injector = inject(Injector);
-        const doc = inject(DOCUMENT);
+        const injector = inject2(Injector);
+        const doc = inject2(DOCUMENT);
         return () => {
           const deferBlockData = processBlockData(injector);
           const commentsByBlockId = gatherDeferBlocksCommentNodes(doc, doc.body);
@@ -24395,8 +24405,8 @@ function provideStabilityDebugging() {
     if (typeof ngDevMode === "undefined" || !ngDevMode) {
       console.warn("Stability debugging utility was provided in production mode. This will cause debug code to be included in production bundles. If this is intentional because you are debugging stability issues in a production environment, you can ignore this warning.");
     }
-    const ngZone = inject(NgZone);
-    const applicationRef = inject(ApplicationRef);
+    const ngZone = inject2(NgZone);
+    const applicationRef = inject2(ApplicationRef);
     let _taskTrackingZone = null;
     if (typeof Zone !== "undefined") {
       ngZone.run(() => {
@@ -25142,7 +25152,7 @@ var IterableDiffers = class _IterableDiffers {
     return {
       provide: _IterableDiffers,
       useFactory: () => {
-        const parent = inject(_IterableDiffers, {
+        const parent = inject2(_IterableDiffers, {
           optional: true,
           skipSelf: true
         });
@@ -25186,7 +25196,7 @@ var KeyValueDiffers = class _KeyValueDiffers {
     return {
       provide: _KeyValueDiffers,
       useFactory: () => {
-        const parent = inject(_KeyValueDiffers, {
+        const parent = inject2(_KeyValueDiffers, {
           optional: true,
           skipSelf: true
         });
@@ -25888,7 +25898,7 @@ function afterRenderEffect(callbackOrSpec, options) {
   if (false) {
     return NOOP_AFTER_RENDER_REF;
   }
-  const injector = options?.injector ?? inject(Injector);
+  const injector = options?.injector ?? inject2(Injector);
   const scheduler = injector.get(ChangeDetectionScheduler);
   const manager = injector.get(AfterRenderManager);
   const tracing = injector.get(TracingService, null, {
@@ -26016,6 +26026,7 @@ var REQUEST_CONTEXT = new InjectionToken(typeof ngDevMode === "undefined" || ngD
 
 export {
   SIGNAL,
+  setCurrentInjector,
   setAlternateWeakRefImpl,
   Version,
   VERSION,
@@ -26045,7 +26056,7 @@ export {
   isStandalone,
   ɵɵinject,
   ɵɵinvalidFactoryDep,
-  inject,
+  inject2 as inject,
   convertToBitFlags,
   ENVIRONMENT_INITIALIZER,
   INJECTOR$1,
@@ -26518,4 +26529,4 @@ export {
   RESPONSE_INIT,
   REQUEST_CONTEXT
 };
-//# sourceMappingURL=chunk-EYZFR4NM.js.map
+//# sourceMappingURL=chunk-UXGZUK7A.js.map
