@@ -41,35 +41,9 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: 'admin/products/create',
-    loadComponent: () =>
-      import('./pages/admin/product-create/product-create').then((v) => v.ProductCreate),
-    canActivate: [authGuard],
-  },
-  {
-    path: 'admin/products/:id/edit',
-    loadComponent: () =>
-      import('./pages/admin/product-edit/product-edit').then((v) => v.ProductEdit),
-    canActivate: [authGuard],
-  },
-
-  {
     path: 'admin/categories',
     loadComponent: () => import('./pages/admin/categories/categories').then((v) => v.Categories),
     canActivate: [authGuard],
   },
-  {
-    path: 'admin/categories/create',
-    loadComponent: () =>
-      import('./pages/admin/category-create/category-create').then((v) => v.CategoryCreate),
-    canActivate: [authGuard],
-  },
-  {
-    path: 'admin/categories/:id/edit',
-    loadComponent: () =>
-      import('./pages/admin/category-edit/category-edit').then((v) => v.CategoryEdit),
-    canActivate: [authGuard],
-  },
-
   { path: '**', redirectTo: 'products' },
 ];
