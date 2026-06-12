@@ -107,6 +107,7 @@ export class Products {
 
         this.productService.createProduct(request).subscribe((data: ProductCreateDto) => {
           this.toastr.success(`Produkt ${data.name} erstellt`, 'Erfolg');
+          this.loadProducts();
         });
       }
     });
